@@ -9,6 +9,13 @@ Download Aura RTP Plugin from these trusted hosts!
 **AuraRTP** Not just another Random Teleportation Plugin. AuraRTP helps your players explore the world while protecting your server from lag caused by world generation when using other RTP solutions. AuraRTP targets use on Paper servers and features pre-generated RTP destinations so a player teleporting doesn't have to generate the surrounding world when they teleport, reducing the demand on your server.
 <br>
 
+<p align="center">
+  <b>Check out my comprehensive Quality of Life plugin — perfect for your server.</b><br><br>
+  <a href="https://modrinth.com/plugin/auraserverqol">
+    <img src="https://img.shields.io/badge/Also%20by%20OneEyeBear-AuraServerQoL-1bd96a?style=for-the-badge" alt="Also by OneEyeBear: AuraServerQoL">
+  </a>
+</p>
+
 <details>
 <summary><b>Optional Integrations</b></summary>
 
@@ -39,6 +46,23 @@ Download Aura RTP Plugin from these trusted hosts!
 #### _**Customize Teleport Distance and Origin**_
 
 Dimension-specific configuration allows you to specify minimum and maximum teleport distance per world as well as setting a specific Origin location so the minimum and maximum distance is relative to the specified origin location rather than just x 0 z 0 like regular RTP plugins.
+
+<details open>
+<summary><b>Calculate Safe Max Distance per world</b></summary>
+
+If you want to use the MAX distance in each world for your teleports. While standing in the correct world use command /worldborder get
+
+Take the output number and divide it by 2, then subtract 10,000 to get a safe maximum distance to use that gives a buffer between the max distance and the world border. 
+
+Furthermore, for Nether coordinates it is best practice to divide your number by 8 to ensure that portals still link cleanly to the overworld.
+
+Config file is preconfigured for the MAX distances using standard vanilla world borders.
+
+</details>
+
+#### _**Bedrock Geyser-Floodgate Support**_
+
+The config allows for supporting Bedrock players if your server uses crossplay. This creates separate databases with safe distances for players connecting through geyser-floodgate. Otherwise these players tend to freeze and face world rendering issues when distances from 0, 0 become too large. Typically over 4,000,000 blocks from 0. Our safe distace RTP hard caps bedrock players to 3,000,000 blocks max to ensure a good experience while still letting them travel far distances. The settings are adjustable in the config file per world for these players as well.
 
 #### _**Physical World Triggers**_
 
@@ -93,6 +117,25 @@ Custom worlds defined in the config file will require adding the permission usin
 <details>
 <summary><b>⚙️ Current config.yml</b></summary>
 
-[Updated config.yml Reference](https://www.oneeyebear.net/aurartp-config)
+[Updated config.yml Reference](https://www.oneeyebear.net/artp-config)
+
+</details>
+
+<details>
+<summary><b>😵‍💫 Troubleshooting</b></summary>
+
+### First Install & Queue Generation
+
+* **Expected Behavior:**
+  * After all worlds finish loading, **AuraRTP** creates its SQLite databases and waits a brief delay to ensure every world is ready.
+  * The queue fill process will then begin logging progress in the server console as safe coordinates are generated and saved for each enabled world.
+  * With default settings (`MaxQueue: 10`), initial generation takes roughly **15–30 seconds** to complete across standard worlds.
+
+* **Queue Stuck at `0/10` (No Generation Progress):**
+  * **Cause:** The `WorldName` entries in `config.yml` do not match your server's actual Bukkit/Paper world folder names (for example, using `overworld` from the F3 screen instead of `world`).
+  * **How to Fix:**
+    1. **Check your exact world names:** Do not enter the command but type `/world ` (with a space afterward) in-game (if supported by your server/world plugin) to view the tab-complete list of loaded worlds. Make note of the names in the list.
+    2. **Update `config.yml`:** Open `plugins/AuraRTP/config.yml` and set each `WorldName` under `AuraRTP.Worlds` (and `PhysicalTriggers`) to match those exact names.
+    3. **Reset the queue databases:** Stop the server, delete the `plugins/AuraRTP/Queues` folder so stale entries are cleared, and start the server again.
 
 </details>
