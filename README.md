@@ -19,8 +19,8 @@ Download Aura RTP Plugin from these trusted hosts!
 <details>
 <summary><b>Optional Integrations</b></summary>
 
-  | <center>Vault</center> | <center>WorldGuard</center> | <center>GriefPrevention</center> |
-| :--- | :--- | :--- |
+  | <center>Vault</center> | <center>WorldGuard</center> | <center>GriefPrevention</center> | <center>Geyser-Floodgate</center> |
+| :--- | :--- | :--- | :--- |
 
 </details>
 
