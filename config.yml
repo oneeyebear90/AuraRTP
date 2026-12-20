@@ -1,7 +1,7 @@
 # ============================================================================== #
 #                         AuraRTP Configuration Notes
 # ============================================================================== #
-# Config file updated for v1.1.0
+# Config file updated for v1.2.1
 # Check for config file updates at https://www.oneeyebear.net/artp-config
 # Report Bugs at https://github.com/oneeyebear90/AuraRTP/issues
 # Join the Aura Discord and Aura Minecraft Server at https://discord.gg/XmVXXzZ42u
@@ -23,6 +23,7 @@ AuraRTP:
   PhysicalTriggers:
     Enabled: true
     Triggers:
+      # This is the section to copy and paste from to add multiple triggers.
       - World: "world"
         TeleportTo: [any]
         TriggerObject: PALE_OAK_BUTTON
@@ -62,6 +63,9 @@ AuraRTP:
       Origin:
         X: 0
         Z: 0
+      # CIRCLE or SQUARE. SQUARE matches the vanilla world border.
+      # CIRCLE suits circular border plugins (set MaxDist inside that border).
+      Shape: SQUARE
       MinDist: 1000
       MaxDist: 29989000
       # Bedrock MaxDist can not be set beyond 3 Mil.
@@ -74,6 +78,9 @@ AuraRTP:
       Origin:
         X: 0
         Z: 0
+      # CIRCLE or SQUARE. SQUARE matches the vanilla world border.
+      # CIRCLE suits circular border plugins (set MaxDist inside that border).
+      Shape: SQUARE
       MinDist: 1000
       MaxDist: 3748625
       Bedrock:
@@ -85,6 +92,9 @@ AuraRTP:
       Origin:
         X: 0
         Z: 0
+      # CIRCLE or SQUARE. SQUARE matches the vanilla world border.
+      # CIRCLE suits circular border plugins (set MaxDist inside that border).
+      Shape: SQUARE
       MinDist: 1000
       MaxDist: 29989000
       Bedrock:
@@ -98,27 +108,43 @@ AuraRTP:
     RefillThreshold: 8
     # Number of teleports remaining before refill triggers with trigger lock
     EmergencyThreshold: 3
-    # Number of chunks pre-generated around each rtp target
-    ChunkGenRadius: 3
-    # Wait time in seconds before unloading chunks during generation
-    SettleDelay: 10
+    # How many chunks to pre-generate around each RTP location.
+    # -1 = match your server's view-distance (recommended): nothing generates when players arrive.
+    # Only alter this (e.g. 3) if queues refill too slowly on your hardware. Signs of this are
+    # worlds often showing as "recharging", or pre-generation timeout warnings in the console.
+    ChunkGenRadius: -1
+    # Extra chunks pre-generated past view-distance when ChunkGenRadius is -1.
+    # Each chunk added gives players about 16 more blocks of movement before new terrain generates.
+    ChunkGenBuffer: 0
+    # Seconds to wait after generating a location's chunks before unloading them (max 10).
+    # Higher values slow down queue filling. 2 is plenty for most servers.
+    SettleDelay: 2
     # Delay in seconds after a teleport before checking if refill needs to run
     TpBufferDelay: 60
   # Commands not allowed during embargo
   EmbargoBlacklist:
     - home
     - homes
-    - spawn
-    - back
     - ehome
+    - ehomes
+    - spawn
     - espawn
+    - back
     - eback
+    - warp
+    - warps
+    - ewarp
+    - ewarps
     - tpa
-    - tpaccept
     - etpa
-    - etpaccept
     - tpask
     - etpask
+    - tpaccept
+    - etpaccept
+    - tpyes
+    - etpyes
+    - suicide
+    - esuicide
   # Commands allowed during embargo (similar names to blacklist)
   EmbargoExcluded:
     - tpahere
