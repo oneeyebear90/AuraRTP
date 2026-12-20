@@ -37,7 +37,7 @@ Download Aura RTP Plugin from these trusted hosts!
 
 ## 🚀 Why Download AuraRTP?
 
-- **Zero-Lag Instant Teleportation:** Pre-generated coordinate queues stored in SQLite databases ensure players experience instant teleports without server stutter or chunk-loading lag.
+- **Instant, Pre-Generated Teleports:** Safe destinations are found, safety-checked, and pre-generated ahead of time, then stored in SQLite. A teleport never waits on a coordinate search or safety scan, and the land around the player is already built when they arrive.
 - **Optional Teleportation Restrictions:** Configure player cooldowns and command embargoes to prevent players from frequently triggering RTP. Embargoes force players to explore the RTP destination and not just teleport hop. Reducing stress on your server.
 - **Optimized for Paper & Async Performance:** Background tasks perform coordinate selection, biome blacklisting, and safety checks asynchronously, with smart idle refills that trigger when when there are no players online.
 
@@ -72,9 +72,9 @@ Allow players to trigger random teleports simply by right-clicking designated bu
 
 Config file allows for adding worlds, enabling/disabling rtp in specific worlds, and supports custom naming if your world doesn't follow the standard Minecraft naming conventions.
 
-#### _**Circular World Border Support**_
+#### _**Circular & Square Distance Shapes**_
 
-Supports both standard and circular world borders.
+Choose per world whether destinations spread across a circle or a square. Square matches the vanilla world border, and circle suits circular border plugins. The vanilla world border is always enforced. When using a border plugin, set MaxDist inside that border.
 
 #### _**Biome Blacklisting**_
 
@@ -86,7 +86,7 @@ Automatically checks coordinates against popular claim plugins like **WorldGuard
 
 #### _**Command Embargo & Escape Blocking**_
 
-Prevents players from immediately returning to spawn or home using commands like `/home`, `/spawn`, `/back`, or `/tpa` for a configurable duration after teleporting. While allowing players to still group up at the RTP location using commands like `/tpahere`. Blocked and allowed commands are adjustable in the config.
+Prevents players from immediately returning to spawn or home using commands like `/home`, `/spawn`, `/back`, or `/tpa` for a configurable duration after teleporting. While allowing players to still group up at the RTP location using commands like `/tpahere`. Blocked and allowed commands are adjustable in the config. The embargo covers commands only; it does not block ender pearls, portals or respawning.
 
 #### _**Economy & XP Level Costs**_
 
@@ -105,7 +105,7 @@ Custom worlds defined in the config file will require adding the permission usin
 | Command / Trigger | Permission | Description | Default State |
 | :--- | :--- | :--- | :--- |
 | *Physical Trigger (Button)* | `aurartp.rtp.use` | Allows players to right-click configured physical triggers to RTP. | `true` |
-| `/aurartp` | `aurartp.rtp.random` | Randomly teleport to any enabled world. | `false` |
+| `/aurartp` (alias `/artp`) | `aurartp.rtp.random` | Randomly teleport to any enabled world. | `false` |
 | `/aurartp <world>` | `aurartp.rtp.<world>` | Teleport to a specific enabled world from `config.yml` (e.g., `overworld`, `nether`, `end`, or custom world keys). | `false` |
 | `/aurartp reload` | `aurartp.admin` | Reload configuration files and coordinate queues. | `op` |
 | `/aurartp update` | `aurartp.admin` | Perform an on-demand Modrinth update check. | `op` |
@@ -129,13 +129,15 @@ Custom worlds defined in the config file will require adding the permission usin
 * **Expected Behavior:**
   * After all worlds finish loading, **AuraRTP** creates its SQLite databases and waits a brief delay to ensure every world is ready.
   * The queue fill process will then begin logging progress in the server console as safe coordinates are generated and saved for each enabled world.
-  * With default settings (`MaxQueue: 10`), initial generation takes roughly **15–30 seconds** to complete across standard worlds.
+  * With default settings (`MaxQueue: 15`), the first fill generates 15 locations per world (plus 15 per world for Bedrock if Floodgate is installed). Progress is logged for every location.
+  * With default settings, initial generation takes roughly **15–30 seconds** to complete across standard worlds.
 
-* **Queue Stuck at `0/10` (No Generation Progress):**
+* **Queue Stuck at `0/15` (No Generation Progress):**
   * **Cause:** The `WorldName` entries in `config.yml` do not match your server's actual Bukkit/Paper world folder names (for example, using `overworld` from the F3 screen instead of `world`).
   * **How to Fix:**
-    1. **Check your exact world names:** Do not enter the command but type `/world ` (with a space afterward) in-game (if supported by your server/world plugin) to view the tab-complete list of loaded worlds. Make note of the names in the list.
+    1. **Check your exact world names:** Check the console. AuraRTP logs a warning with the exact loaded world name when a `WorldName` doesn't match.
+      * Additional check - Do not enter the command but type `/world ` (with a space afterward) in-game (if supported by your server/world plugin) to view the tab-complete list of loaded worlds. Make note of the names in the list.
     2. **Update `config.yml`:** Open `plugins/AuraRTP/config.yml` and set each `WorldName` under `AuraRTP.Worlds` (and `PhysicalTriggers`) to match those exact names.
-    3. **Reset the queue databases:** Stop the server, delete the `plugins/AuraRTP/Queues` folder so stale entries are cleared, and start the server again.
+    3. **Reset the queue databases:** Stop the server, delete the `plugins/AuraRTP/queues` folder so stale entries are cleared, and start the server again.
 
 </details>
